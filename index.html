@@ -1,0 +1,1163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kit Torcedor Brasil 🇧🇷 Copa 2026</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --g: #00c44f;
+        --g2: #006427;
+        --y: #ffe000;
+        --y2: #ffb300;
+        --r: #e8000d;
+        --bl: #001a4d;
+        --dark: #04090f;
+        --card: #0b1623;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Montserrat", sans-serif;
+        background: var(--dark);
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      /* ═══ TICKER ═══ */
+      .ticker-wrap {
+        background: var(--r);
+        padding: 10px 0;
+        overflow: hidden;
+        position: relative;
+        z-index: 100;
+      }
+      .ticker {
+        display: flex;
+        animation: tick 22s linear infinite;
+        white-space: nowrap;
+      }
+      .ticker span {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.15rem;
+        letter-spacing: 2px;
+        padding: 0 30px;
+        color: #fff;
+      }
+      .ticker span::after {
+        content: "•";
+        margin-left: 30px;
+        color: var(--y);
+      }
+      @keyframes tick {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ═══ HERO ═══ */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 30px 16px 40px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 90% 55% at 50% -5%,
+            rgba(0, 196, 79, 0.28) 0%,
+            transparent 65%
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 90% 90%,
+            rgba(255, 224, 0, 0.15) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 50% 60% at 5% 70%,
+            rgba(0, 26, 77, 0.6) 0%,
+            transparent 60%
+          ),
+          var(--dark);
+        z-index: 0;
+      }
+      /* diagonal stripe texture */
+      .hero-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          -55deg,
+          transparent,
+          transparent 40px,
+          rgba(255, 255, 255, 0.012) 40px,
+          rgba(255, 255, 255, 0.012) 41px
+        );
+      }
+
+      /* floating particles */
+      .particles {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .p {
+        position: absolute;
+        border-radius: 50%;
+        animation: floatUp var(--d) ease-in infinite var(--delay);
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(100vh) scale(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.7;
+        }
+        90% {
+          opacity: 0.4;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.2);
+          opacity: 0;
+        }
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 700px;
+      }
+
+      /* countdown */
+      .countdown-label {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 0.85rem;
+        letter-spacing: 3px;
+        color: rgba(255, 255, 255, 0.55);
+        margin-bottom: 6px;
+        animation: fadeIn 0.5s ease both;
+      }
+      .countdown-box {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+        background: rgba(232, 0, 13, 0.18);
+        border: 1px solid rgba(232, 0, 13, 0.45);
+        border-radius: 10px;
+        padding: 8px 18px;
+        margin-bottom: 22px;
+        animation: fadeIn 0.5s 0.1s ease both;
+      }
+      .c-seg {
+        text-align: center;
+        min-width: 38px;
+      }
+      .c-num {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 2rem;
+        color: #ff3c46;
+        line-height: 1;
+        text-shadow: 0 0 18px rgba(232, 0, 13, 0.7);
+      }
+      .c-lbl {
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.4);
+        text-transform: uppercase;
+      }
+      .c-sep {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.8rem;
+        color: #ff3c46;
+        align-self: flex-start;
+        padding-top: 2px;
+      }
+
+      /* stock bar */
+      .stock-bar-wrap {
+        margin-bottom: 24px;
+        animation: fadeIn 0.5s 0.15s ease both;
+      }
+      .stock-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.78rem;
+        letter-spacing: 0.5px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 6px;
+      }
+      .stock-label strong {
+        color: var(--r);
+        font-size: 0.85rem;
+      }
+      .stock-track {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 100px;
+        overflow: hidden;
+      }
+      .stock-fill {
+        height: 100%;
+        width: 23%;
+        border-radius: 100px;
+        background: linear-gradient(90deg, var(--r), #ff6b35);
+        box-shadow: 0 0 10px rgba(232, 0, 13, 0.6);
+        animation: fillIn 1.8s 0.5s ease-out both;
+      }
+      @keyframes fillIn {
+        from {
+          width: 0%;
+        }
+        to {
+          width: 23%;
+        }
+      }
+
+      .hero-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--y), var(--y2));
+        color: var(--bl);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 0.95rem;
+        letter-spacing: 3px;
+        padding: 5px 22px;
+        border-radius: 100px;
+        margin-bottom: 18px;
+        animation: popIn 0.6s 0.2s ease both;
+        box-shadow: 0 0 25px rgba(255, 224, 0, 0.5);
+      }
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.7) translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .hero h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(3.2rem, 11vw, 7.5rem);
+        line-height: 0.88;
+        letter-spacing: 1px;
+        animation: slideUp 0.7s 0.3s ease both;
+      }
+      .hero h1 em {
+        font-style: normal;
+        color: var(--g);
+        display: block;
+      }
+      .hero h1 strong {
+        color: var(--y);
+        text-shadow: 0 0 50px rgba(255, 224, 0, 0.55);
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-desc {
+        font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        max-width: 520px;
+        margin: 16px auto 0;
+        line-height: 1.55;
+        animation: slideUp 0.7s 0.45s ease both;
+      }
+
+      .price-hero {
+        margin-top: 28px;
+        animation: slideUp 0.7s 0.55s ease both;
+      }
+      .price-old {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.35);
+        text-decoration: line-through;
+        margin-bottom: 2px;
+      }
+      .price-main {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.8rem, 8vw, 5rem);
+        color: var(--y);
+        line-height: 1;
+        text-shadow: 0 0 40px rgba(255, 224, 0, 0.55);
+      }
+      .price-main small {
+        font-size: 40%;
+        vertical-align: super;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .btn-hero {
+        display: inline-block;
+        margin-top: 26px;
+        background: linear-gradient(135deg, var(--y), var(--y2));
+        color: var(--bl);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.55rem;
+        letter-spacing: 2px;
+        padding: 20px 52px;
+        border-radius: 100px;
+        text-decoration: none;
+        box-shadow: 0 8px 45px rgba(255, 180, 0, 0.5);
+        animation:
+          slideUp 0.7s 0.65s ease both,
+          pulseBtn 2.2s 1.8s ease-in-out infinite;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-hero::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 40%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.25);
+        transform: skewX(-20deg);
+        animation: shine 3s 2s ease-in-out infinite;
+      }
+      @keyframes shine {
+        0%,
+        100% {
+          left: -60%;
+        }
+        50% {
+          left: 130%;
+        }
+      }
+      .btn-hero:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 14px 55px rgba(255, 180, 0, 0.65);
+      }
+      @keyframes pulseBtn {
+        0%,
+        100% {
+          box-shadow:
+            0 8px 45px rgba(255, 180, 0, 0.5),
+            0 0 0 0 rgba(255, 224, 0, 0.4);
+        }
+        50% {
+          box-shadow:
+            0 8px 45px rgba(255, 180, 0, 0.5),
+            0 0 0 14px rgba(255, 224, 0, 0);
+        }
+      }
+
+      .trust-row {
+        margin-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        animation: slideUp 0.7s 0.75s ease both;
+      }
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .trust-item span {
+        font-size: 1rem;
+      }
+
+      /* ═══ ITEMS ═══ */
+      .items-sec {
+        padding: 70px 16px;
+        background: linear-gradient(180deg, #07111e 0%, var(--dark) 100%);
+      }
+      .sec-head {
+        text-align: center;
+        margin-bottom: 44px;
+      }
+      .sec-head h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2rem, 5vw, 3.2rem);
+        letter-spacing: 2px;
+      }
+      .sec-head h2 span {
+        color: var(--y);
+      }
+      .sec-head p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 0.95rem;
+        margin-top: 6px;
+      }
+
+      .items-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+        gap: 12px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .item-card {
+        background: var(--card);
+        border: 1px solid rgba(255, 224, 0, 0.1);
+        border-radius: 14px;
+        padding: 20px 12px 16px;
+        text-align: center;
+        transition:
+          transform 0.25s,
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .item-card:hover {
+        transform: translateY(-6px);
+        border-color: rgba(255, 224, 0, 0.45);
+        box-shadow: 0 10px 35px rgba(0, 196, 79, 0.2);
+      }
+      .item-card .ico {
+        font-size: 2.2rem;
+        margin-bottom: 8px;
+        display: block;
+      }
+      .item-card .nm {
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: rgba(255, 255, 255, 0.88);
+      }
+      .item-card .qty {
+        display: inline-block;
+        margin-top: 7px;
+        background: rgba(255, 224, 0, 0.1);
+        color: var(--y);
+        font-size: 0.7rem;
+        font-weight: 900;
+        padding: 2px 10px;
+        border-radius: 100px;
+        letter-spacing: 1px;
+      }
+
+      /* ═══ BENEFITS ═══ */
+      .benefits-sec {
+        padding: 70px 16px;
+        background: linear-gradient(135deg, #071820 0%, #040d0b 100%);
+        border-top: 1px solid rgba(0, 196, 79, 0.15);
+        border-bottom: 1px solid rgba(0, 196, 79, 0.15);
+      }
+      .ben-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .ben-card {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .ben-ico {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--g), var(--g2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 20px rgba(0, 196, 79, 0.35);
+      }
+      .ben-txt h3 {
+        font-size: 0.95rem;
+        font-weight: 900;
+        color: var(--y);
+        margin-bottom: 3px;
+      }
+      .ben-txt p {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.5;
+      }
+
+      /* ═══ SOCIAL PROOF ═══ */
+      .proof-sec {
+        padding: 70px 16px;
+        background: var(--dark);
+      }
+      .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 18px;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .rev-card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 22px;
+      }
+      .stars {
+        color: var(--y);
+        font-size: 1rem;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+      }
+      .rev-text {
+        font-size: 0.88rem;
+        color: rgba(255, 255, 255, 0.78);
+        line-height: 1.6;
+        margin-bottom: 14px;
+      }
+      .rev-who {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .av {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 900;
+        font-size: 0.95rem;
+        color: var(--bl);
+      }
+      .rev-name {
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .rev-city {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.38);
+      }
+
+      /* ═══ CTA FINAL ═══ */
+      .cta-final {
+        padding: 90px 16px;
+        text-align: center;
+        background: linear-gradient(135deg, #001a4d 0%, #000e2e 100%);
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-final::before {
+        content: "🇧🇷";
+        position: absolute;
+        font-size: 28rem;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0.04;
+        pointer-events: none;
+        line-height: 1;
+      }
+      .cta-final h2 {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: clamp(2.2rem, 6vw, 4rem);
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+      }
+      .cta-final h2 span {
+        color: var(--y);
+      }
+      .cta-final .sub {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 0.95rem;
+        max-width: 480px;
+        margin: 0 auto 32px;
+      }
+
+      .price-block {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 224, 0, 0.25);
+        border-radius: 18px;
+        padding: 22px 44px;
+        margin-bottom: 28px;
+      }
+      .pb-old {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.3);
+        text-decoration: line-through;
+        margin-bottom: 2px;
+      }
+      .pb-new {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 3.8rem;
+        color: var(--y);
+        line-height: 1;
+        text-shadow: 0 0 30px rgba(255, 224, 0, 0.5);
+      }
+      .pb-parcela {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.45);
+        margin-top: 4px;
+      }
+
+      .btn-final {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--g), #00a53d);
+        color: #fff;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+        padding: 22px 60px;
+        border-radius: 100px;
+        text-decoration: none;
+        box-shadow: 0 10px 50px rgba(0, 196, 79, 0.45);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        animation: pulseGreen 2.2s ease-in-out infinite;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-final::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 35%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.2);
+        transform: skewX(-20deg);
+        animation: shine 3.5s 1s ease-in-out infinite;
+      }
+      .btn-final:hover {
+        transform: translateY(-4px) scale(1.03);
+        box-shadow: 0 16px 60px rgba(0, 196, 79, 0.6);
+      }
+      @keyframes pulseGreen {
+        0%,
+        100% {
+          box-shadow:
+            0 10px 50px rgba(0, 196, 79, 0.45),
+            0 0 0 0 rgba(0, 196, 79, 0.35);
+        }
+        50% {
+          box-shadow:
+            0 10px 50px rgba(0, 196, 79, 0.45),
+            0 0 0 14px rgba(0, 196, 79, 0);
+        }
+      }
+
+      .guarantee-row {
+        margin-top: 22px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+      }
+      .g-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.45);
+      }
+      .g-item span {
+        font-size: 1.1rem;
+      }
+
+      /* ═══ FLOATING BAR ═══ */
+      .float-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: linear-gradient(90deg, #001a4d, #002776);
+        border-top: 2px solid var(--y);
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        transform: translateY(100%);
+        transition: transform 0.4s ease;
+      }
+      .float-bar.show {
+        transform: translateY(0);
+      }
+      .float-bar .fb-text .fb-title {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+      }
+      .float-bar .fb-text .fb-price {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .float-bar .fb-price-big {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.8rem;
+        color: var(--y);
+      }
+      .float-bar .btn-float {
+        background: linear-gradient(135deg, var(--y), var(--y2));
+        color: var(--bl);
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+        padding: 12px 28px;
+        border-radius: 100px;
+        text-decoration: none;
+        white-space: nowrap;
+        box-shadow: 0 4px 20px rgba(255, 180, 0, 0.4);
+        transition: transform 0.2s;
+        flex-shrink: 0;
+      }
+      .btn-float:hover {
+        transform: scale(1.04);
+      }
+
+      /* ═══ MISC ═══ */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.vis {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      footer {
+        background: #020810;
+        text-align: center;
+        padding: 24px 16px;
+        color: rgba(255, 255, 255, 0.2);
+        font-size: 0.75rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      @media (max-width: 500px) {
+        .items-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .float-bar .fb-text .fb-title {
+          font-size: 0.95rem;
+        }
+        .float-bar .fb-price-big {
+          font-size: 1.4rem;
+        }
+        .price-block {
+          padding: 18px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span>🔥 ÚLTIMAS UNIDADES</span><span>⚡ FRETE EXPRESSO</span>
+        <span>🏆 COPA 2026 BRASIL</span><span>🎁 KIT COMPLETO 12 ITENS</span>
+        <span>🇧🇷 VERDE E AMARELO</span><span>⏳ OFERTA LIMITADA</span>
+        <!-- duplicate for seamless loop -->
+        <span>🔥 ÚLTIMAS UNIDADES</span><span>⚡ FRETE EXPRESSO</span>
+        <span>🏆 COPA 2026 BRASIL</span><span>🎁 KIT COMPLETO 12 ITENS</span>
+        <span>🇧🇷 VERDE E AMARELO</span><span>⏳ OFERTA LIMITADA</span>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="particles" id="parts"></div>
+
+      <div class="hero-inner">
+        <div class="countdown-label">⏰ ESSA OFERTA ENCERRA EM:</div>
+        <div class="countdown-box">
+          <div class="c-seg">
+            <div class="c-num" id="ch">00</div>
+            <div class="c-lbl">Horas</div>
+          </div>
+          <div class="c-sep">:</div>
+          <div class="c-seg">
+            <div class="c-num" id="cm">00</div>
+            <div class="c-lbl">Min</div>
+          </div>
+          <div class="c-sep">:</div>
+          <div class="c-seg">
+            <div class="c-num" id="cs">00</div>
+            <div class="c-lbl">Seg</div>
+          </div>
+        </div>
+
+        <div class="stock-bar-wrap">
+          <div class="stock-label">
+            <span>📦 Estoque restante hoje</span>
+            <strong>⚠️ APENAS 23 KITS!</strong>
+          </div>
+          <div class="stock-track"><div class="stock-fill"></div></div>
+        </div>
+
+        <div class="hero-badge">⚽ COPA DO MUNDO 2026 — EDIÇÃO ESPECIAL</div>
+
+        <h1>
+          <em>KIT TORCEDOR</em>
+          <strong>BRASIL 🇧🇷</strong>
+        </h1>
+
+        <p class="hero-desc">
+          12 itens exclusivos para você ser o torcedor mais animado —<br />
+          festa, bar, copa ou qualquer jogo!
+        </p>
+
+        <div class="price-hero">
+          <div class="price-old">De R$ 239,90</div>
+          <div class="price-main"><small>R$</small> 159,13</div>
+        </div>
+
+        <a href="https://pay.kaiross.com.br/yP1LI5V7oSAZ" class="btn-hero">
+          🛒 QUERO MEU KIT AGORA
+        </a>
+
+        <div class="trust-row">
+          <div class="trust-item"><span>🔒</span> Pagamento Seguro</div>
+          <div class="trust-item"><span>🚚</span> Entrega Garantida</div>
+          <div class="trust-item"><span>✅</span> Satisfação ou Reembolso</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ITEMS -->
+    <section class="items-sec">
+      <div class="sec-head reveal">
+        <h2>TUDO QUE VEM NO <span>KIT</span></h2>
+        <p>12 peças para torcer do jeito que o Brasil merece</p>
+      </div>
+      <div class="items-grid reveal">
+        <div class="item-card">
+          <span class="ico">🧣</span>
+          <div class="nm">Lenço Brasileiro</div>
+          <div class="qty">x1</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">🕶️</span>
+          <div class="nm">Óculos Brasileiros</div>
+          <div class="qty">x1</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">📿</span>
+          <div class="nm">Pulseira Brasileira</div>
+          <div class="qty">x1</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">🎆</span>
+          <div class="nm">Pistola de Fogos</div>
+          <div class="qty">x1</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">🎨</span>
+          <div class="nm">Pintura Facial</div>
+          <div class="qty">x1</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">🏏</span>
+          <div class="nm">Bastão Inflável</div>
+          <div class="qty">x2</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">🎁</span>
+          <div class="nm">Embalagem Especial</div>
+          <div class="qty">x1</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">🏳️</span>
+          <div class="nm">Banner Brasileiro</div>
+          <div class="qty">x1</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">⭐</span>
+          <div class="nm">Adesivo Brasileiro</div>
+          <div class="qty">x1</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">📯</span>
+          <div class="nm">Trompete Brasileiro</div>
+          <div class="qty">x1</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">📋</span>
+          <div class="nm">Tabela Copa 2026</div>
+          <div class="qty">x1</div>
+        </div>
+        <div class="item-card">
+          <span class="ico">🇧🇷</span>
+          <div class="nm">Bandeira 90×150cm</div>
+          <div class="qty">x1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits-sec">
+      <div class="sec-head reveal">
+        <h2>POR QUE <span>COMPRAR AGORA?</span></h2>
+        <p>Razões que fazem desse kit imperdível</p>
+      </div>
+      <div class="ben-grid reveal">
+        <div class="ben-card">
+          <div class="ben-ico">🏆</div>
+          <div class="ben-txt">
+            <h3>Pacote Completo</h3>
+            <p>Tudo em um kit. Sem perder tempo procurando item por item.</p>
+          </div>
+        </div>
+        <div class="ben-card">
+          <div class="ben-ico">🎉</div>
+          <div class="ben-txt">
+            <h3>Para Qualquer Evento</h3>
+            <p>Copa, bar, festa temática ou jogo em casa. Serve pra tudo.</p>
+          </div>
+        </div>
+        <div class="ben-card">
+          <div class="ben-ico">👨‍👩‍👧</div>
+          <div class="ben-txt">
+            <h3>Toda a Família</h3>
+            <p>De crianças a adultos, todo mundo vai querer usar.</p>
+          </div>
+        </div>
+        <div class="ben-card">
+          <div class="ben-ico">🎁</div>
+          <div class="ben-txt">
+            <h3>Presente Inesquecível</h3>
+            <p>O presente perfeito para todo apaixonado por futebol.</p>
+          </div>
+        </div>
+        <div class="ben-card">
+          <div class="ben-ico">⚡</div>
+          <div class="ben-txt">
+            <h3>Energia Máxima</h3>
+            <p>Contagie a torcida e vibre a cada gol com estilo.</p>
+          </div>
+        </div>
+        <div class="ben-card">
+          <div class="ben-ico">💰</div>
+          <div class="ben-txt">
+            <h3>Melhor Preço</h3>
+            <p>12 itens pelo preço de poucos. Custo-benefício imbatível.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="proof-sec">
+      <div class="sec-head reveal">
+        <h2>QUEM JÁ <span>COMPROU</span> AMOU</h2>
+        <p>+2.000 kits entregues por todo o Brasil</p>
+      </div>
+      <div class="reviews-grid reveal">
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">
+            "Comprei pra festa da Copa e foi um SUCESSO! Todo mundo ficou doido
+            com o trompete e os bastões infláveis. Super recomendo!"
+          </p>
+          <div class="rev-who">
+            <div class="av" style="background: var(--y)">M</div>
+            <div>
+              <div class="rev-name">Marcos Henrique</div>
+              <div class="rev-city">São Paulo, SP ✅ Compra verificada</div>
+            </div>
+          </div>
+        </div>
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">
+            "Dei de presente pro meu filho e ele amou! A bandeira é enorme e
+            linda. Chegou bem embalado com tudo certinho. Vou comprar mais!"
+          </p>
+          <div class="rev-who">
+            <div class="av" style="background: var(--g)">A</div>
+            <div>
+              <div class="rev-name">Ana Paula Souza</div>
+              <div class="rev-city">
+                Rio de Janeiro, RJ ✅ Compra verificada
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p class="rev-text">
+            "Usamos na confraternização com tema Brasil, foi demais! A tabela da
+            Copa 2026 é um diferencial incrível. Vale muito o investimento!"
+          </p>
+          <div class="rev-who">
+            <div class="av" style="background: #4a90e2; color: #fff">R</div>
+            <div>
+              <div class="rev-name">Ricardo Mendes</div>
+              <div class="rev-city">
+                Belo Horizonte, MG ✅ Compra verificada
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+      <div class="reveal">
+        <h2>ÚLTIMA CHANCE DE <span>GARANTIR O SEU!</span></h2>
+        <p class="sub">
+          Estoque esgotando rápido. Depois que acabar, não tem previsão de
+          reposição.
+        </p>
+        <div class="price-block">
+          <div class="pb-old">De R$ 239,90</div>
+          <div class="pb-new">R$ 159,13</div>
+          <div class="pb-parcela">Kit completo com 12 itens exclusivos 🇧🇷</div>
+        </div>
+        <br />
+        <a href="https://pay.kaiross.com.br/yP1LI5V7oSAZ" class="btn-final">
+          🇧🇷 COMPRAR MEU KIT AGORA
+        </a>
+        <div class="guarantee-row">
+          <div class="g-item"><span>🔒</span> Pagamento Seguro</div>
+          <div class="g-item"><span>🚚</span> Entrega Garantida</div>
+          <div class="g-item"><span>✅</span> Satisfação ou Reembolso</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 Kit Torcedor Brasil • Todos os direitos reservados</footer>
+
+    <!-- FLOATING BAR -->
+    <div class="float-bar" id="floatBar">
+      <div class="fb-text">
+        <div class="fb-title">🇧🇷 Kit Torcedor Brasil — 12 Itens</div>
+        <div class="fb-price">Oferta por tempo limitado</div>
+      </div>
+      <div class="fb-price-big">R$ 159,13</div>
+      <a href="https://pay.kaiross.com.br/yP1LI5V7oSAZ" class="btn-float"
+        >COMPRAR 🛒</a
+      >
+    </div>
+
+    <script>
+      // ── COUNTDOWN (4h from page load)
+      (function () {
+        const end = Date.now() + 4 * 60 * 60 * 1000;
+        function tick() {
+          const left = Math.max(0, end - Date.now());
+          const h = Math.floor(left / 3600000);
+          const m = Math.floor((left % 3600000) / 60000);
+          const s = Math.floor((left % 60000) / 1000);
+          document.getElementById("ch").textContent = String(h).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("cm").textContent = String(m).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("cs").textContent = String(s).padStart(
+            2,
+            "0",
+          );
+        }
+        tick();
+        setInterval(tick, 1000);
+      })();
+
+      // ── PARTICLES
+      (function () {
+        const wrap = document.getElementById("parts");
+        const colors = ["#00c44f", "#FFE000", "#ffffff", "#002776"];
+        for (let i = 0; i < 30; i++) {
+          const p = document.createElement("div");
+          p.classList.add("p");
+          const sz = Math.random() * 5 + 2;
+          p.style.cssText = `
+      width:${sz}px;height:${sz}px;
+      left:${Math.random() * 100}%;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      opacity:.6;
+      --d:${(Math.random() * 8 + 6).toFixed(1)}s;
+      --delay:-${(Math.random() * 10).toFixed(1)}s;
+    `;
+          wrap.appendChild(p);
+        }
+      })();
+
+      // ── REVEAL ON SCROLL
+      const revEls = document.querySelectorAll(".reveal");
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("vis");
+              obs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      revEls.forEach((r) => obs.observe(r));
+
+      // ── FLOATING BAR
+      const floatBar = document.getElementById("floatBar");
+      window.addEventListener(
+        "scroll",
+        () => {
+          floatBar.classList.toggle("show", window.scrollY > 480);
+        },
+        { passive: true },
+      );
+    </script>
+  </body>
+</html>
